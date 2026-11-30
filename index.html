@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nossa História & Você — Coletânea de Amor</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome para ícones delicados -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tone.js para melodia romântica opcional (sem arquivos externos) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FFFDF9',
+              100: '#FDF8F5',
+              200: '#F8EFEA',
+            },
+            blush: {
+              50: '#FDF6F5',
+              100: '#FAEAE8',
+              200: '#F4DBD7',
+              300: '#E8BEB7',
+              400: '#D49A92',
+              500: '#B86B61',
+              600: '#9A4E44',
+              700: '#803C34',
+              800: '#6E312A',
+              900: '#4A1F1A',
+            },
+            gold: {
+              400: '#D4AF37',
+              500: '#B8894D',
+              600: '#9A6F36',
+            }
+          },
+          boxShadow: {
+            'polaroid': '0 12px 30px -8px rgba(110, 49, 42, 0.14), 0 4px 10px -2px rgba(110, 49, 42, 0.06)',
+            'polaroid-hover': '0 22px 45px -10px rgba(110, 49, 42, 0.24), 0 8px 18px -4px rgba(110, 49, 42, 0.1)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FDF8F5;
+      color: #4A1F1A;
+      overflow-x: hidden;
+    }
+
+    /* Textura sutil de papel artesanal */
+    .paper-texture {
+      background-image: radial-gradient(rgba(184, 107, 97, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Partículas flutuantes */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(-15vh) rotate(360deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .floating-particle {
+      position: fixed;
+      top: 0;
+      pointer-events: none;
+      z-index: 40;
+      animation: floatUp linear forwards;
+    }
+
+    /* Fita adesiva decorativa estilo scrapbook */
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 96px;
+      height: 24px;
+      background: rgba(244, 219, 215, 0.78);
+      border-left: 1px dashed rgba(184, 107, 97, 0.3);
+      border-right: 1px dashed rgba(184, 107, 97, 0.3);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+      z-index: 10;
+    }
+
+    /* Destaque suave ao editar texto */
+    [contenteditable="true"]:focus {
+      outline: 2px dashed #D49A92;
+      outline-offset: 4px;
+      border-radius: 6px;
+      background-color: rgba(255, 253, 249, 0.9);
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .pulse-soft {
+      animation: pulseSoft 2.4s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush-200 selection:text-blush-900 paper-texture">
+
+  <!-- Container de partículas flutuantes (corações e pétalas) -->
+  <div id="particles-container" aria-hidden="true"></div>
+
+  <!-- BARRA SUPERIOR FLUTUANTE -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-cream-100/85 border-b border-blush-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <a href="#topo" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full bg-blush-500 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <i class="fa-solid fa-heart text-sm"></i>
+        </span>
+        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-blush-900">
+          Nossa História
+        </span>
+      </a>
+
+      <!-- Links de Navegação -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-blush-800">
+        <a href="#carta" class="hover:text-blush-500 transition-colors">Carta de Amor</a>
+        <a href="#galeria" class="hover:text-blush-500 transition-colors">Nossas Fotos</a>
+        <a href="#admiracao" class="hover:text-blush-500 transition-colors">Por Que Te Amo</a>
+        <a href="#bilhetinhos" class="hover:text-blush-500 transition-colors">Bilhetinhos</a>
+        <a href="#pedido" class="hover:text-blush-600 font-semibold transition-colors flex items-center gap-1">
+          <i class="fa-solid fa-ring text-gold-500 text-xs"></i> Uma Surpresa
+        </a>
+      </nav>
+
+      <!-- Controles Interativos -->
+      <div class="flex items-center gap-2">
+        <button id="btn-music" type="button" title="Tocar melodia suave" class="px-3 py-2 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-800 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition-all">
+          <i id="music-icon" class="fa-solid fa-music text-blush-500"></i>
+          <span class="hidden sm:inline" id="music-label">Melodia</span>
+        </button>
+
+        <button id="btn-hearts" type="button" title="Chuva de corações" class="px-3.5 py-2 rounded-full bg-blush-500 hover:bg-blush-600 text-white text-xs sm:text-sm font-medium shadow-sm flex items-center gap-1.5 active:scale-95 transition-all">
+          <i class="fa-solid fa-heart"></i>
+          <span>Enviar Amor</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SEÇÃO HERO (CAPA ROMÂNTICA) -->
+  <section id="topo" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-blush-200 text-blush-600 text-xs sm:text-sm font-medium shadow-sm mb-6">
+        <i class="fa-solid fa-sparkles text-gold-500"></i>
+        <span>Um pedacinho do meu coração guardado em fotos e palavras</span>
+      </div>
+
+      <h1 id="hero-title" contenteditable="true" class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-blush-900 leading-[1.1] tracking-tight mb-6">
+        Cada Momento ao Seu Lado é o Meu Lugar Favorito
+      </h1>
+
+      <p id="hero-subtitle" contenteditable="true" class="max-w-2xl mx-auto text-base sm:text-lg text-blush-800/85 leading-relaxed mb-8">
+        Reuni aqui os nossos 59 registros mais lindos — do brilho nos seus olhos nas grandes conquistas aos abraços simples que fazem o meu mundo inteiro ter sentido.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="#galeria" class="px-6 py-3.5 rounded-full bg-blush-600 hover:bg-blush-700 text-white font-semibold text-sm sm:text-base shadow-md hover:shadow-lg transition-all flex items-center gap-2">
+          <i class="fa-solid fa-images"></i>
+          <span>Ver Nossa Coletânea (57 Fotos)</span>
+        </a>
+        <a href="#pedido" class="px-6 py-3.5 rounded-full bg-white hover:bg-blush-50 text-blush-800 border border-blush-200 font-semibold text-sm sm:text-base shadow-sm transition-all flex items-center gap-2">
+          <i class="fa-solid fa-ring text-gold-500"></i>
+          <span>Ir para o Capítulo Final</span>
+        </a>
+      </div>
+
+      <p class="mt-5 text-xs text-blush-500 flex items-center justify-center gap-1.5">
+        <i class="fa-solid fa-pen-to-square"></i>
+        <span>Dica: clique em qualquer texto do site se quiser personalizar alguma frase!</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- SEÇÃO CARTA DE AMOR INTERATIVA -->
+  <section id="carta" class="py-14 sm:py-20 px-4 sm:px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="bg-cream-50 rounded-3xl border border-blush-200/90 shadow-polaroid p-6 sm:p-10 md:p-12 relative overflow-hidden">
+        <!-- Selo decorativo -->
+        <div class="flex items-center justify-between border-b border-blush-200/70 pb-5 mb-6">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-gold-500 font-bold">Para o Amor da Minha Vida</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-blush-900 mt-1">Uma Carta Para Você</h2>
+          </div>
+          <div class="w-12 h-12 rounded-full bg-blush-100 border border-blush-200 flex items-center justify-center text-blush-600 shadow-inner">
+            <i class="fa-solid fa-heart text-lg"></i>
+          </div>
+        </div>
+
+        <!-- Conteúdo da Carta -->
+        <div id="letter-body" class="space-y-4 font-serif text-xl sm:text-2xl text-blush-900/90 leading-relaxed">
+          <p contenteditable="true">
+            Meu amor,
+          </p>
+          <p contenteditable="true">
+            Às vezes eu paro para olhar nossas fotos e fico admirando o quanto sou sortudo por caminhar ao seu lado. Eu amo o seu sorriso iluminando qualquer ambiente, o jeito doce com que você me abraça e até a sua cara de sono quando tudo fica em silêncio.
+          </p>
+          <p contenteditable="true">
+            Admiro demais a mulher incrível, dedicada e forte que você é — seja celebrando a sua formatura com aquele sorriso radiante, seja na correria do dia a dia dando o seu melhor com tanta garra e delicadeza.
+          </p>
+
+          <div id="letter-extra" class="hidden space-y-4 pt-2 border-t border-dashed border-blush-200">
+            <p contenteditable="true">
+              Você transforma dias comuns em memórias inesquecíveis. Estar perto de você é sentir paz, alegria e vontade de construir todos os sonhos juntos.
+            </p>
+            <p contenteditable="true" class="font-semibold italic text-blush-600">
+              Obrigado por ser meu porto seguro, minha melhor companhia e o motivo dos meus sorrisos mais sinceros. Eu te amo infinito! ❤️
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-blush-200/60">
+          <button id="btn-toggle-letter" type="button" class="px-5 py-2.5 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-800 text-sm font-semibold transition-all flex items-center gap-2">
+            <i id="letter-btn-icon" class="fa-solid fa-envelope-open-text text-blush-600"></i>
+            <span id="letter-btn-text">Ler o Restante da Carta</span>
+          </button>
+
+          <span class="font-serif italic text-lg text-blush-600">
+            Com todo o meu amor, sempre seu.
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO GALERIA POLAROID (COLETÂNEA DAS 57 FOTOS) -->
+  <section id="galeria" class="py-16 sm:py-24 px-4 sm:px-6 bg-blush-100/50 border-y border-blush-200/60">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-widest text-blush-500 font-bold">Nosso Álbum Especial</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-blush-900 mt-2 mb-3">
+          Momentos Que Moram em Mim
+        </h2>
+        <p class="text-sm sm:text-base text-blush-800/80">
+          Toque em qualquer Polaroid para abrir a foto em destaque e ler a dedicatória completa. As fotos do pedido estão guardadas na última surpresa!
+        </p>
+      </div>
+
+      <!-- Filtros da Coletânea + Botão de Reordenar -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10" id="gallery-filters">
+        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-blush-600 text-white shadow-sm transition-all">
+          Todas as Memórias (57)
+        </button>
+        <button data-filter="nos" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-blush-800 hover:bg-blush-200/60 border border-blush-200 transition-all">
+          <i class="fa-solid fa-heart text-blush-500 mr-1"></i> Nós Dois
+        </button>
+        <button data-filter="conquistas" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-blush-800 hover:bg-blush-200/60 border border-blush-200 transition-all">
+          <i class="fa-solid fa-star text-gold-500 mr-1"></i> Seu Brilho & Garra
+        </button>
+        <button data-filter="fofura" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-blush-800 hover:bg-blush-200/60 border border-blush-200 transition-all">
+          <i class="fa-solid fa-paw text-blush-500 mr-1"></i> Fofura & Alegria
+        </button>
+        <button id="btn-toggle-reorder" type="button" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cream-50 text-blush-800 hover:bg-blush-200/70 border border-dashed border-blush-400 transition-all">
+          <i class="fa-solid fa-arrows-up-down text-blush-600 mr-1"></i> Ajustar Ordem
+        </button>
+      </div>
+
+      <!-- Grid de Polaroids -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-9">
+        <!-- Os 57 cards serão renderizados via JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO: MOTIVOS PELOS QUAIS EU TE AMO -->
+  <section id="admiracao" class="py-16 sm:py-24 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-widest text-gold-500 font-bold">Admiração & Carinho</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-blush-900 mt-2">
+          Pequenas Coisas Que Me Fazem Te Amar Mais
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white/90 rounded-2xl p-6 sm:p-7 border border-blush-200/80 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-face-smile-beam text-xl"></i>
+          </div>
+          <h3 contenteditable="true" class="font-serif text-2xl font-bold text-blush-900 mb-2">O Seu Sorriso</h3>
+          <p contenteditable="true" class="text-sm text-blush-800/80 leading-relaxed">
+            Basta você sorrir para qualquer dia difícil perder o peso. É a luz mais bonita que eu já vi de perto.
+          </p>
+        </div>
+
+        <div class="bg-white/90 rounded-2xl p-6 sm:p-7 border border-blush-200/80 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-graduation-cap text-xl"></i>
+          </div>
+          <h3 contenteditable="true" class="font-serif text-2xl font-bold text-blush-900 mb-2">Sua Dedicação</h3>
+          <p contenteditable="true" class="text-sm text-blush-800/80 leading-relaxed">
+            Tenho um orgulho gigante de ver você conquistando seus objetivos, da formatura até sua rotina firme e batalhadora.
+          </p>
+        </div>
+
+        <div class="bg-white/90 rounded-2xl p-6 sm:p-7 border border-blush-200/80 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-11 h-11 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center mb-4">
+            <i class="fa-solid fa-hand-holding-heart text-xl"></i>
+          </div>
+          <h3 contenteditable="true" class="font-serif text-2xl font-bold text-blush-900 mb-2">Nosso Encaixe</h3>
+          <p contenteditable="true" class="text-sm text-blush-800/80 leading-relaxed">
+            Nos nossos abraços no espelho, nas festas, no Natal ou descansando quietinhos: com você, tudo sempre parece casa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO INTERATIVA: POTINHO DE BILHETINHOS & NOSSOS PLANOS -->
+  <section id="bilhetinhos" class="py-16 sm:py-20 px-4 sm:px-6 bg-blush-100/60 border-t border-blush-200/60">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+
+      <!-- Card 1: Sorteador de Bilhetinhos Fofos -->
+      <div class="bg-cream-50 rounded-3xl p-7 sm:p-9 border border-blush-200 shadow-polaroid flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blush-100 text-blush-600 text-xs font-bold uppercase tracking-wider mb-4">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Potinho do Amor
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-blush-900 mb-3">
+            Tire um Bilhetinho Meu
+          </h2>
+          <p class="text-sm text-blush-800/80 mb-6">
+            Sempre que sentir saudade ou quiser um mimo, sorteie um lembrete especial guardado para você.
+          </p>
+
+          <div class="bg-white rounded-2xl p-6 border border-blush-200/90 min-h-[140px] flex items-center justify-center text-center shadow-inner">
+            <p id="love-note-display" class="font-serif italic text-2xl text-blush-900 leading-snug">
+              "Você é a melhor parte de todos os meus dias. Obrigado por existir na minha vida!"
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <button id="btn-new-note" type="button" class="flex-1 py-3.5 px-5 rounded-full bg-blush-600 hover:bg-blush-700 text-white font-semibold text-sm shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-shuffle"></i>
+            <span>Sortear Outro Bilhetinho</span>
+          </button>
+          <button id="btn-copy-note" type="button" title="Copiar frase" class="py-3.5 px-4 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-800 font-semibold text-sm transition-all">
+            <i class="fa-regular fa-copy"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: Vales Carinho & Sonhos Juntos -->
+      <div class="bg-white rounded-3xl p-7 sm:p-9 border border-blush-200 shadow-polaroid flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/15 text-gold-500 text-xs font-bold uppercase tracking-wider mb-4">
+            <i class="fa-solid fa-infinity"></i> Nosso Futuro
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-blush-900 mb-3">
+            Promessas & Vales Para Você
+          </h2>
+          <p class="text-sm text-blush-800/80 mb-5">
+            Toque para resgatar um vale-carinho quando quiser (sem data de validade!).
+          </p>
+
+          <div class="space-y-3" id="vouchers-list">
+            <button type="button" data-voucher="Vale Abraço Apertado de 5 Minutos sem soltar" class="voucher-item w-full text-left p-4 rounded-2xl bg-blush-50 hover:bg-blush-100 border border-blush-200/80 flex items-center justify-between gap-3 transition-all">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-white text-blush-500 flex items-center justify-center shadow-sm">
+                  <i class="fa-solid fa-heart"></i>
+                </span>
+                <div>
+                  <p class="font-semibold text-sm text-blush-900">Vale Abraço Apertado</p>
+                  <p class="text-xs text-blush-600">Válido a qualquer hora do dia ou da noite</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-blush-600 bg-white px-3 py-1 rounded-full border border-blush-200">Resgatar</span>
+            </button>
+
+            <button type="button" data-voucher="Vale Noite de Filme, Comidinha Boa e Cafuné" class="voucher-item w-full text-left p-4 rounded-2xl bg-blush-50 hover:bg-blush-100 border border-blush-200/80 flex items-center justify-between gap-3 transition-all">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-white text-blush-500 flex items-center justify-center shadow-sm">
+                  <i class="fa-solid fa-film"></i>
+                </span>
+                <div>
+                  <p class="font-semibold text-sm text-blush-900">Vale Noite Especial Juntos</p>
+                  <p class="text-xs text-blush-600">Você escolhe o filme e o lanche favorito</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-blush-600 bg-white px-3 py-1 rounded-full border border-blush-200">Resgatar</span>
+            </button>
+
+            <button type="button" data-voucher="Vale Ensaio de Fotos Novos para aumentar esse álbum" class="voucher-item w-full text-left p-4 rounded-2xl bg-blush-50 hover:bg-blush-100 border border-blush-200/80 flex items-center justify-between gap-3 transition-all">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-white text-blush-500 flex items-center justify-center shadow-sm">
+                  <i class="fa-solid fa-camera-retro"></i>
+                </span>
+                <div>
+                  <p class="font-semibold text-sm text-blush-900">Vale Mais 100 Fotos Juntos</p>
+                  <p class="text-xs text-blush-600">Para registrarmos todas as próximas fases</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-blush-600 bg-white px-3 py-1 rounded-full border border-blush-200">Resgatar</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SEÇÃO FINAL: O GRANDE PEDIDO DE CASAMENTO (COM AS FOTOS 58 e 59 EXCLUSIVAS) -->
+  <section id="pedido" class="py-20 px-4 sm:px-6 relative overflow-hidden">
+    <div class="max-w-4xl mx-auto">
+      <div class="bg-gradient-to-b from-cream-50 via-white to-blush-100/70 border-2 border-gold-400/50 rounded-3xl p-6 sm:p-12 shadow-2xl text-center relative overflow-hidden">
+        <!-- Brilho decorativo -->
+        <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-gold-400/10 blur-2xl pointer-events-none"></div>
+
+        <!-- Estado 1: Surpresa fechada para criar suspense -->
+        <div id="proposal-locked" class="py-8 space-y-5 relative z-10">
+          <div class="w-16 h-16 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-600 flex items-center justify-center mx-auto text-2xl pulse-soft">
+            <i class="fa-solid fa-ring"></i>
+          </div>
+          <span class="inline-block text-xs uppercase tracking-[0.25em] text-gold-600 font-bold">
+            Capítulo Mais Importante
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-blush-900">
+            Antes de Você Sair Deste Site...
+          </h2>
+          <p class="max-w-lg mx-auto text-blush-800/85 text-sm sm:text-base leading-relaxed">
+            Guardei as fotos do nosso pedido e a pergunta mais importante da minha vida bem aqui. Quando estiver pronta, toque no botão abaixo.
+          </p>
+          <div class="pt-2">
+            <button id="btn-reveal-proposal" type="button" class="px-8 py-4 rounded-full bg-gradient-to-r from-blush-600 to-blush-700 hover:from-blush-700 hover:to-blush-800 text-white font-bold text-base shadow-lg hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2.5">
+              <i class="fa-solid fa-heart text-gold-400"></i>
+              <span>Abrir Minha Última Surpresa</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Estado 2: O Pedido Revelado com as 2 fotos exclusivas do pedido -->
+        <div id="proposal-revealed" class="hidden space-y-8 relative z-10">
+          <div>
+            <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gold-400/15 text-gold-600 text-xs uppercase tracking-widest font-bold mb-3">
+              <i class="fa-solid fa-ring"></i> Para Toda a Vida
+            </span>
+            <h2 id="proposal-heading" contenteditable="true" class="font-serif text-4xl sm:text-6xl font-bold text-blush-900 leading-tight">
+              Quer Casar Comigo? 💍
+            </h2>
+          </div>
+
+          <!-- As 2 fotos exclusivas do pedido em destaque lado a lado -->
+          <div id="proposal-photos-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            <!-- Preenchido dinamicamente com foto(58) e foto(59) -->
+          </div>
+
+          <!-- Texto do Pedido -->
+          <div class="max-w-2xl mx-auto space-y-4 text-blush-900/90 text-base sm:text-lg leading-relaxed bg-white/80 p-6 sm:p-8 rounded-2xl border border-blush-200/80 shadow-sm">
+            <p id="proposal-text-1" contenteditable="true">
+              Olhando para cada foto nossa até aqui, eu tenho a certeza mais linda da minha vida: eu não quero apenas colecionar momentos soltos com você — eu quero construir uma vida inteira ao seu lado.
+            </p>
+            <p id="proposal-text-2" contenteditable="true" class="font-serif italic text-2xl text-blush-700 font-semibold">
+              Você aceita ser minha esposa, minha parceira de todos os dias e o amor da minha vida para sempre?
+            </p>
+          </div>
+
+          <!-- Botões de Resposta Interativos -->
+          <div id="proposal-actions" class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+            <button id="btn-say-yes" type="button" class="w-full sm:w-auto px-9 py-4 rounded-full bg-gradient-to-r from-blush-600 via-blush-500 to-gold-500 hover:brightness-110 text-white font-bold text-lg shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2.5">
+              <i class="fa-solid fa-ring"></i>
+              <span>SIM, MIL VEZES SIM! ❤️</span>
+            </button>
+            <button id="btn-say-yes-2" type="button" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white hover:bg-blush-100 text-blush-800 border-2 border-blush-300 font-bold text-base shadow-md hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-heart text-blush-500"></i>
+              <span>Com certeza, meu amor!</span>
+            </button>
+          </div>
+
+          <!-- Mensagem de Celebração após o SIM -->
+          <div id="proposal-accepted" class="hidden p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-blush-600 to-blush-700 text-white shadow-xl space-y-2">
+            <p class="text-3xl">💍🥂❤️</p>
+            <h3 class="font-serif text-3xl sm:text-4xl font-bold">Ela Disse SIM!</h3>
+            <p class="text-blush-100 text-sm sm:text-base">
+              O capítulo mais lindo da nossa história acaba de começar. Te amo para sempre, minha noiva!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ ROMÂNTICO -->
+  <footer class="py-12 px-4 text-center border-t border-blush-200/70 bg-blush-100/40">
+    <p class="font-serif italic text-2xl text-blush-800 mb-1">
+      "Te amo hoje, amanhã e em todas as nossas próximas fotos."
+    </p>
+    <p class="text-xs text-blush-500">
+      Feito com todo o carinho do mundo especialmente para você ❤️
+    </p>
+  </footer>
+
+  <!-- MODAL LIGHTBOX PARA VER A FOTO E A DEDICATÓRIA EM DESTAQUE -->
+  <div id="photo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-blush-900/75 backdrop-blur-sm">
+    <div class="bg-cream-50 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-blush-200 grid grid-cols-1 md:grid-cols-2 relative">
+      <button id="modal-close" type="button" aria-label="Fechar" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-blush-900 flex items-center justify-center shadow-md transition-transform hover:scale-105">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="bg-blush-100 flex items-center justify-center max-h-[60vh] md:max-h-[520px] overflow-hidden">
+        <img id="modal-img" src="" alt="Foto em destaque" class="w-full h-full object-cover" />
+      </div>
+
+      <div class="p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <span id="modal-tag" class="inline-block px-3 py-1 rounded-full bg-blush-100 text-blush-600 text-xs font-bold uppercase tracking-wider mb-3">
+            Memória
+          </span>
+          <h3 id="modal-title" class="font-serif text-3xl font-bold text-blush-900 mb-3">
+            Título da Foto
+          </h3>
+          <p id="modal-message" class="text-sm sm:text-base text-blush-800/90 leading-relaxed">
+            Mensagem romântica da foto...
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-blush-200/70 flex items-center justify-between gap-2">
+          <button id="modal-prev" type="button" class="px-4 py-2 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-800 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+            <i class="fa-solid fa-arrow-left"></i> Anterior
+          </button>
+          <span id="modal-counter" class="text-xs font-semibold text-blush-500">1 / 57</span>
+          <button id="modal-next" type="button" class="px-4 py-2 rounded-full bg-blush-100 hover:bg-blush-200 text-blush-800 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+            Próxima <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICAÇÃO TOAST DELICADA (SEM USAR ALERT) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-blush-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium">
+      <i class="fa-solid fa-heart text-blush-300"></i>
+      <span id="toast-text">Mensagem</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO DAS FOTOS
+    // =========================================================================
+    // Função inteligente de fallback caso a extensão seja .jpeg, .png ou .webp
+    function handleImageFallback(imgEl, photoNumber) {
+      const attempt = Number(imgEl.dataset.attempt || 0);
+      const extensions = ["jpeg", "png", "webp"];
+      if (attempt < extensions.length) {
+        imgEl.dataset.attempt = String(attempt + 1);
+        imgEl.src = `fotos/foto(${photoNumber}).${extensions[attempt]}`;
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = `https://placehold.co/600x750/F4DBD7/6E312A?text=foto(${photoNumber})`;
+      }
+    }
+
+    // Textos 100% diversificados para cada uma das 59 fotos
+    const customStories = {
+      1: { category: "conquistas", tag: "Orgulho Infinito", title: "Sua Conquista & Seu Brilho", shortCaption: "O dia em que o seu esforço virou vitória!", message: "Ver você de beca, segurando o seu diploma com esse jeitinho lindo e cheio de personalidade, enche o meu coração de orgulho. Você merece conquistar o mundo inteiro, e eu sempre estarei na primeira fila aplaudindo cada passo seu!" },
+      2: { category: "conquistas", tag: "Admiração", title: "Linda Até na Correria", shortCaption: "Minha mulher guerreira e cheia de charme.", message: "Não importa o lugar nem o uniforme: você sempre carrega uma energia linda, dedicada e cheia de atitude. Admiro demais a sua força e o seu coração gigante." },
+      3: { category: "conquistas", tag: "Força & Carinho", title: "Meu Orgulho Todo Dia", shortCaption: "De capacete, bota e todo o meu coração.", message: "Você trabalha duro, se dedica e nunca perde o seu jeitinho doce. Tenho uma admiração imensa por tudo o que você faz e pela pessoa incrível que você é." },
+      4: { category: "fofura", tag: "Pura Fofura", title: "Soninho & Companhia", shortCaption: "O registro mais fofo do meu dia.", message: "Esse sorriso tranquilo ao lado do gatinho é a definição perfeita de paz e doçura. Vontade de guardar vocês dois num potinho para cuidar para sempre!" },
+      5: { category: "fofura", tag: "Alegria Compartilhada", title: "Sorrisos Que Iluminam", shortCaption: "Cercados de carinho e boas energias.", message: "Amo ver você rodeada de pessoas especiais, sorrindo com essa alegria que contagia todo mundo ao redor. O seu sorriso no meio dessa foto é o meu ponto de luz favorito." },
+      6: { category: "fofura", tag: "Noite Especial", title: "Elegância & Carinho", shortCaption: "Celebrando momentos inesquecíveis juntos.", message: "Cada festa e cada encontro especial ganha muito mais sentido quando estou do seu lado, vendo você radiante nesse vestido maravilhoso." },
+      7: { category: "fofura", tag: "Clima de Natal", title: "Magia de Fim de Ano", shortCaption: "Gratidão por cada fase vivida juntos.", message: "Ao lado da árvore de Natal, rodeados de amor e carinho. Olhar para essa foto me lembra que o melhor presente de todos os anos sempre será ter você." },
+      8: { category: "nos", tag: "Meu Presente", title: "Você é o Meu Melhor Presente", shortCaption: "De mãos dadas e coração cheio.", message: "Você estava deslumbrante nesse vestido branco, e eu só conseguia pensar em como sou abençoado por ter você bem pertinho de mim, abraçada na minha cintura." },
+      
+      // Diversificando as frases de 9 a 57
+      9: { category: "nos", tag: "Nosso Estilo", title: "Combinando no Sorriso", shortCaption: "Até na pose a gente combina.", message: "A gente se diverte com qualquer coisa. Um momento simples que vira uma memória gigante no meu coração." },
+      10: { category: "fofura", tag: "Luz do Sol", title: "Brilho Natural", shortCaption: "O sol bateu, mas quem iluminou foi você.", message: "O seu cabelo, o seu olhar, e essa luz toda. Você é simplesmente deslumbrante em qualquer cenário." },
+      11: { category: "fofura", tag: "Detalhes", title: "Cachinhos & Charme", shortCaption: "Amo cada detalhe seu.", message: "Amo os seus cachinhos, o seu jeitinho e a forma como você olha para mim. Tudo em você me encanta." },
+      12: { category: "nos", tag: "Pausa pro Carinho", title: "Meu Momento Favorito", shortCaption: "Sempre arrumo um tempinho pra te admirar.", message: "Em meio à correria, parar do seu lado é o meu momento de paz. Meu lugar favorito no mundo." },
+      13: { category: "fofura", tag: "Filtro da Fofura", title: "Gatinho", shortCaption: "Até de filtro você é a mais linda.", message: "Fazendo careta, rindo, com filtros de gatinho... cada versão sua é a minha versão favorita." },
+      14: { category: "nos", tag: "Sintonia", title: "Óculos Combinando", shortCaption: "Nossa sintonia é surreal.", message: "Dois apaixonados, quatro lentes e um coração batendo no mesmo ritmo. Te amo!" },
+      15: { category: "conquistas", tag: "Dia de Escola", title: "Rotina & Amor", shortCaption: "Uniforme, mochila e o meu amor.", message: "Nosso dia a dia, nossa rotina, mas tudo fica mais leve e colorido quando você está por perto." },
+      16: { category: "nos", tag: "Pose de Casal", title: "Alegria", shortCaption: "Fazendo pose só pra registrar nossa alegria.", message: "Cada foto nossa é um pedacinho da nossa felicidade guardado para sempre." },
+      17: { category: "fofura", tag: "Fim de Tarde", title: "A Melhor Companhia", shortCaption: "Para qualquer luz e qualquer momento.", message: "Sentar ao seu lado e conversar sobre tudo é um dos meus passatempos favoritos." },
+      18: { category: "nos", tag: "Nosso Ritmo", title: "Onde Tem Você", shortCaption: "Eu quero estar.", message: "Não importa o lugar, não importa a hora. Se tem você, é onde eu quero estar." },
+      19: { category: "fofura", tag: "Sorriso de Canto", title: "Me Desmonta", shortCaption: "Aquele sorrisinho que me ganha.", message: "Tem algo no seu sorriso de canto que me desmonta todo. Você é demais!" },
+      20: { category: "fofura", tag: "Azul do Seu Olhar", title: "Tudo Colorido", shortCaption: "Com você, tudo fica mais bonito.", message: "E o azul dessas luzes refletindo no seu óculos só deixa tudo mais mágico." },
+      21: { category: "nos", tag: "Cumplicidade", title: "Um Olhar", shortCaption: "A gente já se entende.", message: "Um olhar já diz tudo. Nossa conexão é de outro mundo." },
+      22: { category: "fofura", tag: "Coração Flutuante", title: "Voando Alto", shortCaption: "Com você, eu voo alto.", message: "Seu amor me deixa leve, flutuando, com o coração cheio de alegria." },
+      23: { category: "nos", tag: "Perto de Mim", title: "Meu Abraço", shortCaption: "Meu lugar favorito é no seu abraço.", message: "Poder te abraçar e sentir o seu cheiro é a melhor sensação do mundo." },
+      24: { category: "fofura", tag: "Sorriso Aberto", title: "Minha Paz", shortCaption: "Onde eu encontro a minha paz.", message: "Ver aquele seu sorrisão escancarado me traz uma paz inexplicável." },
+      25: { category: "nos", tag: "Do Seu Lado", title: "Mãos Dadas", shortCaption: "Sempre com você.", message: "De mãos dadas, enfrentamos qualquer coisa. Juntos somos mais fortes." },
+      26: { category: "fofura", tag: "Cara de Sono", title: "Fofura Máxima", shortCaption: "Até com sono você é incrível.", message: "Deitadinha, sonolenta, cabelo bagunçado... a pessoa mais linda e fofa do universo." },
+      27: { category: "fofura", tag: "Fazendo Careta", title: "Nossas Bobeiras", shortCaption: "A gente combina até nas caretas.", message: "Obrigado por ser essa pessoa divertida que topa fazer bobeira comigo." },
+      28: { category: "fofura", tag: "Expressão Fofa", title: "Cada Detalhe", shortCaption: "Cada detalhe seu me encanta.", message: "Uma expressão ali, um biquinho aqui... você me conquista de mil jeitos." },
+      29: { category: "nos", tag: "Nossa Sintonia", title: "Um Só Coração", shortCaption: "Dois apaixonados.", message: "Juntinhos nesse sofá, encaixados perfeitamente. Nada melhor que isso." },
+      30: { category: "nos", tag: "Amor e Risada", title: "Diversão", shortCaption: "A gente faz tudo virar diversão.", message: "Nosso amor é leve, é risonho, é cheio de vida." },
+      31: { category: "nos", tag: "Olhar de Carinho", title: "Surreal", shortCaption: "O jeito que você me olha.", message: "O carinho que eu vejo nos seus olhos me dá forças para tudo." },
+      32: { category: "nos", tag: "Juntinhos", title: "Porto Seguro", shortCaption: "Em qualquer dia.", message: "Você é o meu abrigo, meu porto seguro em qualquer tempestade." },
+      33: { category: "fofura", tag: "Beijinho na Testa", title: "Cuidado", shortCaption: "Carinho em forma de amor.", message: "Proteger você e cuidar de você é a minha missão favorita." },
+      34: { category: "nos", tag: "Meu Portinho", title: "Seu Peito", shortCaption: "Meu lugar seguro.", message: "Ouvir o som do seu coração é a melhor música que existe." },
+      35: { category: "fofura", tag: "Sorriso Radiante", title: "Contagiante", shortCaption: "Sua alegria é contagiante.", message: "Não tem como ficar triste perto de você. Sua energia é contagiante!" },
+      36: { category: "fofura", tag: "Cabelo ao Vento", title: "Linda", shortCaption: "Em qualquer ângulo.", message: "A luz do sol, o vento e você. Um quadro perfeito que eu guardo na memória." },
+      37: { category: "nos", tag: "Mãos Entrelaçadas", title: "A Certeza", shortCaption: "Que eu sempre quis.", message: "Segurar a sua mão é a certeza de que o meu futuro está seguro." },
+      38: { category: "nos", tag: "Óculos Escuros", title: "Fashion", shortCaption: "E apaixonados.", message: "A gente pode até tentar disfarçar, mas o amor está estampado no rosto." },
+      39: { category: "fofura", tag: "Rindo Alto", title: "Melhor Rizada", shortCaption: "A mais gostosa de ouvir.", message: "Eu faria qualquer piada boba só pra ouvir você rindo assim." },
+      40: { category: "fofura", tag: "Pose de Artista", title: "Obra de Arte", shortCaption: "Minha favorita.", message: "Você é a minha obra de arte favorita e a minha admiração diária." },
+      41: { category: "nos", tag: "Coração Calmo", title: "Serenidade", shortCaption: "Ao seu lado.", message: "Estar com você acalma o meu coração e organiza os meus pensamentos." },
+      42: { category: "fofura", tag: "Dia Especial", title: "Festas", shortCaption: "Ficam melhores com você.", message: "Qualquer evento perde a graça se você não estiver lá." },
+      43: { category: "nos", tag: "Cafuné", title: "Seu Toque", shortCaption: "Me acalma.", message: "O seu cafuné tem o poder de curar qualquer dia cansativo." },
+      44: { category: "nos", tag: "Encaixe", title: "Simples Assim", shortCaption: "Eu e você.", message: "Não precisa de muito, só precisa ser eu e você." },
+      45: { category: "fofura", tag: "Fofura Total", title: "Xodó", shortCaption: "Meu favorito.", message: "Você é o meu xodó, a pessoa que eu sempre quero agradar e ver sorrindo." },
+      46: { category: "nos", tag: "Abraço Apertado", title: "O Mundo Para", shortCaption: "Por um instante.", message: "Quando você me abraça desse jeito, o mundo lá fora simplesmente para." },
+      47: { category: "nos", tag: "Admirando", title: "Sua Beleza", shortCaption: "Fico besta com você.", message: "Você é linda, mas a sua beleza de alma é o que me deixa de queixo caído." },
+      48: { category: "nos", tag: "Meu Melhor Amigo", title: "Parceria", shortCaption: "Meu amor e amigo.", message: "Namorar você é como estar do lado do meu melhor amigo. A melhor combinação." },
+      49: { category: "nos", tag: "Felicidade em Dobro", title: "Nosso Reflexo", shortCaption: "No espelho.", message: "Dois sorrisos abertos no espelho, porque a felicidade é transbordante." },
+      50: { category: "nos", tag: "Carinho no Olhar", title: "Transbordando", shortCaption: "Amor.", message: "Se eu pudesse te dar todo o amor que eu sinto em um olhar, você se assustaria." },
+      51: { category: "nos", tag: "Curtindo o Momento", title: "A Vida", shortCaption: "Vivendo o melhor.", message: "Viver o presente ao seu lado é a melhor forma de aproveitar a vida." },
+      52: { category: "nos", tag: "Nós Dois", title: "Muito Amor", shortCaption: "Pra uma foto só.", message: "Esse sorriso bobo de apaixonado é culpa sua e eu amo isso." },
+      53: { category: "nos", tag: "Sempre Juntos", title: "Qualquer Lugar", shortCaption: "Não importa onde.", message: "Onde você estiver, é onde eu vou querer estar." },
+      54: { category: "fofura", tag: "Doce Companhia", title: "Meu Doce", shortCaption: "É você.", message: "Nenhuma sobremesa é mais doce do que a sua companhia." },
+      55: { category: "fofura", tag: "Sorrisão", title: "Dentes à Mostra", shortCaption: "Cheios de amor.", message: "Um sorriso genuíno que mostra o quanto somos felizes juntos." },
+      56: { category: "nos", tag: "Minha Pessoa", title: "Escolhida", shortCaption: "A dedo pelo coração.", message: "Se a vida me desse outra chance, eu escolheria você mil vezes de novo." },
+      57: { category: "nos", tag: "Luz da Minha Vida", title: "Meu Caminho", shortCaption: "Iluminado por você.", message: "Você é a luz que guia os meus dias e aquece o meu coração." },
+
+      // Fotos exclusivas do Pedido
+      58: { category: "pedido", tag: "O Grande Momento", title: "O Pedido", shortCaption: "A pergunta que mudou nossas vidas.", message: "Este foi o momento em que eu decidi que não queria mais apenas colecionar momentos, eu queria colecionar uma vida inteira ao seu lado." },
+      59: { category: "pedido", tag: "O Nosso SIM", title: "O Aceite", shortCaption: "A melhor resposta do mundo.", message: "Você disse sim! E a partir desse momento, nossa história ganhou um novo significado. O início da nossa eternidade juntos. Te amo mais que tudo!" }
+    };
+
+    const TOTAL_PHOTOS = 59;
+    let allMemories = [];
+
+    // Gera todas as 59 fotos mapeadas
+    for (let num = 1; num <= TOTAL_PHOTOS; num++) {
+      const item = customStories[num];
+      allMemories.push({
+        number: num,
+        src: `fotos/foto(${num}).jpg`,
+        category: item.category,
+        tag: item.tag,
+        title: item.title,
+        shortCaption: item.shortCaption,
+        message: item.message,
+        tilt: num % 2 === 0 ? "rotate-1" : "-rotate-1"
+      });
+    }
+
+    // SEPARAÇÃO CRUCIAL: 1 a 57 vão para a galeria. 58 e 59 vão para o pedido.
+    const galleryMemories = allMemories.filter(m => m.number < 58);
+    const proposalMemories = allMemories.filter(m => m.number >= 58);
+
+    // Variáveis de controle da Galeria
+    let memories = [...galleryMemories];
+    let currentFilter = "all";
+    let filteredIndexes = memories.map((_, i) => i);
+    let currentModalPos = 0;
+    let reorderMode = false;
+
+    const galleryGrid = document.getElementById("gallery-grid");
+    const modal = document.getElementById("photo-modal");
+    const modalImg = document.getElementById("modal-img");
+    const modalTag = document.getElementById("modal-tag");
+    const modalTitle = document.getElementById("modal-title");
+    const modalMessage = document.getElementById("modal-message");
+    const modalCounter = document.getElementById("modal-counter");
+
+    // Função de notificação suave (sem alert)
+    let toastTimeout;
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = text;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 3200);
+    }
+
+    // Mover foto de posição manualmente
+    function moveMemory(index, direction) {
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= memories.length) return;
+      const temp = memories[index];
+      memories[index] = memories[targetIndex];
+      memories[targetIndex] = temp;
+      renderGallery(currentFilter);
+      renderProposalPhotos();
+      showToast(`Foto movida para a posição #${targetIndex + 1} ❤️`);
+    }
+
+    // Renderizar Galeria Polaroid (57 fotos)
+    function renderGallery(filter = "all") {
+      currentFilter = filter;
+      filteredIndexes = memories
+        .map((item, idx) => ({ item, idx }))
+        .filter(({ item }) => filter === "all" || item.category === filter)
+        .map(({ idx }) => idx);
+
+      galleryGrid.innerHTML = filteredIndexes.map((memIndex, pos) => {
+        const item = memories[memIndex];
+        return `
+          <article
+            data-pos="${pos}"
+            class="polaroid-card group relative bg-white p-3.5 pb-6 rounded-2xl shadow-polaroid hover:shadow-polaroid-hover border border-blush-200/80 transition-all duration-300 hover:-translate-y-1.5 hover:rotate-0 ${item.tilt} cursor-pointer"
+          >
+            <div class="washi-tape"></div>
+            <span class="absolute top-3 left-3 z-20 px-2.5 py-0.5 rounded-full bg-white/90 text-blush-800 text-[11px] font-bold shadow-sm border border-blush-200">
+              #${memIndex + 1}
+            </span>
+
+            ${reorderMode ? `
+              <div class="absolute top-3 right-3 z-20 flex items-center gap-1 bg-white/95 p-1 rounded-full shadow-md border border-blush-200" onclick="event.stopPropagation()">
+                <button type="button" onclick="moveMemory(${memIndex}, -1)" ${memIndex === 0 ? "disabled" : ""} title="Subir na ordem" class="w-7 h-7 rounded-full bg-blush-100 hover:bg-blush-200 disabled:opacity-35 text-blush-800 flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-arrow-up"></i>
+                </button>
+                <button type="button" onclick="moveMemory(${memIndex}, 1)" ${memIndex === memories.length - 1 ? "disabled" : ""} title="Descer na ordem" class="w-7 h-7 rounded-full bg-blush-100 hover:bg-blush-200 disabled:opacity-35 text-blush-800 flex items-center justify-center text-xs">
+                  <i class="fa-solid fa-arrow-down"></i>
+                </button>
+              </div>
+            ` : ""}
+
+            <div class="relative overflow-hidden rounded-xl aspect-[4/5] bg-blush-100">
+              <img
+                src="${item.src}"
+                alt="${item.title}"
+                loading="lazy"
+                onerror="handleImageFallback(this, ${item.number})"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-blush-900/55 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                <span class="text-white text-xs font-medium flex items-center gap-1.5">
+                  <i class="fa-solid fa-heart text-blush-200"></i> Ler dedicatória
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-4 px-1 text-center">
+              <span class="text-[11px] uppercase tracking-widest font-bold text-blush-500">${item.tag}</span>
+              <h3 class="font-serif text-2xl font-bold text-blush-900 mt-0.5 leading-tight">${item.title}</h3>
+              <p class="font-serif italic text-base text-blush-700/85 mt-1">${item.shortCaption}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Clique em cada Polaroid para abrir no Modal Lightbox
+      document.querySelectorAll(".polaroid-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const pos = Number(card.getAttribute("data-pos"));
+          openModal(pos);
+        });
+      });
+    }
+
+    // Alternar modo de reordenar fotos
+    const btnToggleReorder = document.getElementById("btn-toggle-reorder");
+    btnToggleReorder.addEventListener("click", () => {
+      reorderMode = !reorderMode;
+      btnToggleReorder.classList.toggle("bg-blush-600", reorderMode);
+      btnToggleReorder.classList.toggle("text-white", reorderMode);
+      btnToggleReorder.classList.toggle("bg-cream-50", !reorderMode);
+      btnToggleReorder.classList.toggle("text-blush-800", !reorderMode);
+      renderGallery(currentFilter);
+      if (reorderMode) {
+        showToast("Use as setas ↑ ↓ nos cards para ajustar a ordem!");
+      }
+    });
+
+    // Abrir Modal Lightbox
+    function openModal(pos) {
+      currentModalPos = pos;
+      const memIdx = filteredIndexes[currentModalPos];
+      const item = memories[memIdx];
+      modalImg.dataset.attempt = "0";
+      modalImg.onerror = () => handleImageFallback(modalImg, item.number);
+      modalImg.src = item.src;
+      modalTag.textContent = item.tag;
+      modalTitle.textContent = item.title;
+      modalMessage.textContent = item.message;
+      modalCounter.textContent = `${currentModalPos + 1} / ${filteredIndexes.length}`;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.getElementById("modal-prev").addEventListener("click", () => {
+      const nextPos = (currentModalPos - 1 + filteredIndexes.length) % filteredIndexes.length;
+      openModal(nextPos);
+    });
+
+    document.getElementById("modal-next").addEventListener("click", () => {
+      const nextPos = (currentModalPos + 1) % filteredIndexes.length;
+      openModal(nextPos);
+    });
+
+    // Navegação pelo teclado no Modal (Setas e Esc)
+    document.addEventListener("keydown", (e) => {
+      if (modal.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft") document.getElementById("modal-prev").click();
+      if (e.key === "ArrowRight") document.getElementById("modal-next").click();
+    });
+
+    // Filtros da galeria
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-blush-600", "text-white", "shadow-sm");
+          b.classList.add("bg-white", "text-blush-800", "border", "border-blush-200");
+        });
+        btn.classList.remove("bg-white", "text-blush-800", "border", "border-blush-200");
+        btn.classList.add("bg-blush-600", "text-white", "shadow-sm");
+        renderGallery(btn.getAttribute("data-filter"));
+      });
+    });
+
+    // Expandir / Recolher Carta de Amor
+    const btnToggleLetter = document.getElementById("btn-toggle-letter");
+    const letterExtra = document.getElementById("letter-extra");
+    const letterBtnText = document.getElementById("letter-btn-text");
+    let letterExpanded = false;
+
+    btnToggleLetter.addEventListener("click", () => {
+      letterExpanded = !letterExpanded;
+      letterExtra.classList.toggle("hidden", !letterExpanded);
+      letterBtnText.textContent = letterExpanded ? "Fechar Trecho Extra" : "Ler o Restante da Carta";
+      if (letterExpanded) {
+        triggerHeartShower(12);
+      }
+    });
+
+    // Potinho de Bilhetinhos Fofos
+    const loveNotes = [
+      "\"Você é a melhor parte de todos os meus dias. Obrigado por existir na minha vida!\"",
+      "\"Se eu pudesse escolher de novo, escolheria você em todas as vidas possíveis.\"",
+      "\"Amo o jeito como os seus olhos brilham quando você sorri de verdade.\"",
+      "\"De mãos dadas com você, qualquer caminho vira o meu lugar favorito.\"",
+      "\"Tenho muito orgulho da mulher incrível, forte e doce que você é todos os dias.\"",
+      "\"Um abraço seu tem o poder de curar qualquer cansaço meu.\"",
+      "\"Mal posso esperar por todas as fotos que ainda vamos tirar juntos no futuro.\""
+    ];
+    let lastNoteIdx = 0;
+
+    document.getElementById("btn-new-note").addEventListener("click", () => {
+      let nextIdx;
+      do {
+        nextIdx = Math.floor(Math.random() * loveNotes.length);
+      } while (nextIdx === lastNoteIdx && loveNotes.length > 1);
+      lastNoteIdx = nextIdx;
+      document.getElementById("love-note-display").textContent = loveNotes[nextIdx];
+      triggerHeartShower(8);
+    });
+
+    // Copiar bilhetinho
+    document.getElementById("btn-copy-note").addEventListener("click", () => {
+      const text = document.getElementById("love-note-display").textContent;
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast("Bilhetinho copiado com carinho! ❤️");
+      } catch (err) {
+        showToast("Não foi possível copiar automaticamente.");
+      }
+      document.body.removeChild(tempInput);
+    });
+
+    // Resgatar Vales-Carinho
+    document.querySelectorAll(".voucher-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const voucherName = btn.getAttribute("data-voucher");
+        triggerHeartShower(15);
+        showToast(`Resgatado: ${voucherName}! ❤️`);
+      });
+    });
+
+    // Chuva de corações e pétalas flutuantes
+    const particlesContainer = document.getElementById("particles-container");
+
+    function spawnParticle(burst = false) {
+      const el = document.createElement("div");
+      el.className = "floating-particle";
+      const icons = ["❤️", "💖", "🌸", "✨", "💕"];
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.left = `${Math.random() * 96}vw`;
+      el.style.fontSize = `${burst ? 16 + Math.random() * 16 : 12 + Math.random() * 10}px`;
+      const duration = burst ? 3.5 + Math.random() * 2.5 : 7 + Math.random() * 5;
+      el.style.animationDuration = `${duration}s`;
+      particlesContainer.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    function triggerHeartShower(count = 20) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => spawnParticle(true), i * 70);
+      }
+    }
+
+    document.getElementById("btn-hearts").addEventListener("click", () => {
+      triggerHeartShower(24);
+      showToast("Chuva de amor enviada para você! 💕");
+    });
+
+    // Melodia Romântica Suave via Tone.js
+    let isPlayingMusic = false;
+    let musicLoop = null;
+    let synth = null;
+
+    document.getElementById("btn-music").addEventListener("click", async () => {
+      try {
+        if (!isPlayingMusic) {
+          await Tone.start();
+          if (!synth) {
+            synth = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: "sine" },
+              envelope: { attack: 0.4, decay: 0.8, sustain: 0.4, release: 2.2 }
+            }).toDestination();
+            synth.volume.value = -14;
+          }
+
+          const notes = [
+            ["C4", "E4", "G4"],
+            ["A3", "C4", "E4"],
+            ["F3", "A3", "C4"],
+            ["G3", "B3", "D4"]
+          ];
+          let step = 0;
+          musicLoop = new Tone.Loop((time) => {
+            synth.triggerAttackRelease(notes[step % notes.length], "2n", time);
+            step++;
+          }, "1m").start(0);
+
+          Tone.Transport.bpm.value = 72;
+          Tone.Transport.start();
+          isPlayingMusic = true;
+          document.getElementById("music-icon").className = "fa-solid fa-pause text-blush-600";
+          document.getElementById("music-label").textContent = "Pausar";
+          showToast("Tocando melodia suave para vocês...");
+        } else {
+          Tone.Transport.stop();
+          if (musicLoop) musicLoop.stop();
+          isPlayingMusic = false;
+          document.getElementById("music-icon").className = "fa-solid fa-music text-blush-500";
+          document.getElementById("music-label").textContent = "Melodia";
+        }
+      } catch (e) {
+        showToast("Toque novamente para ativar o áudio.");
+      }
+    });
+
+    // Renderizar as fotos do Pedido de Casamento (foto 58 e foto 59)
+    function renderProposalPhotos() {
+      const container = document.getElementById("proposal-photos-grid");
+      if (!container) return;
+      
+      container.innerHTML = proposalMemories.map((item, idx) => `
+        <div class="bg-white p-3 pb-5 rounded-2xl shadow-polaroid border border-blush-200 ${idx === 0 ? "-rotate-2" : "rotate-2"} hover:rotate-0 transition-transform duration-300">
+          <div class="overflow-hidden rounded-xl aspect-[4/5] bg-blush-100">
+            <img
+              src="${item.src}"
+              alt="${item.title}"
+              onerror="handleImageFallback(this, ${item.number})"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <p class="font-serif italic text-lg text-blush-800 mt-3 font-semibold">${item.title}</p>
+          <p class="text-xs text-blush-600 mt-0.5">${item.shortCaption}</p>
+        </div>
+      `).join("");
+    }
+
+    // Interações da seção de Pedido de Casamento
+    document.getElementById("btn-reveal-proposal").addEventListener("click", () => {
+      renderProposalPhotos();
+      document.getElementById("proposal-locked").classList.add("hidden");
+      document.getElementById("proposal-revealed").classList.remove("hidden");
+      triggerHeartShower(35);
+    });
+
+    function celebrateProposal() {
+      document.getElementById("proposal-actions").classList.add("hidden");
+      document.getElementById("proposal-accepted").classList.remove("hidden");
+      triggerHeartShower(60);
+      showToast("ELA DISSE SIM! Parabéns aos noivos! 💍❤️");
+    }
+
+    document.getElementById("btn-say-yes").addEventListener("click", celebrateProposal);
+    document.getElementById("btn-say-yes-2").addEventListener("click", celebrateProposal);
+
+    // Inicialização ao carregar a página
+    window.addEventListener("load", () => {
+      renderGallery("all");
+      renderProposalPhotos();
+      setInterval(() => spawnParticle(false), 1400);
+    });
+  </script>
+</body>
+</html>
